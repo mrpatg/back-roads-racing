@@ -1,0 +1,404 @@
+:root {
+  --bg: #1d2b22;
+  --panel: #f6f2e7;
+  --ink: #1e2320;
+  --accent: #e8432e;
+  --green: #2d7a3e;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+}
+body {
+  overscroll-behavior: none;
+}
+a {
+  color: inherit;
+}
+
+/* ---------- menu / pages ---------- */
+.menu {
+  min-height: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px 32px;
+  color: #f3efe2;
+}
+.menu header h1 {
+  font-size: 2.1rem;
+  margin: 12px 0 2px;
+  letter-spacing: 0.02em;
+  font-weight: 900;
+  font-style: italic;
+}
+.menu header p {
+  margin: 0 0 12px;
+  opacity: 0.8;
+}
+.menu h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  margin: 22px 0 8px;
+}
+.tracks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.track-card {
+  position: relative;
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 14px;
+  border-left: 8px solid var(--accent);
+}
+.track-card a {
+  display: block;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+.track-card .name {
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.track-card .meta {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+.track-card .del {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  padding: 6px 8px;
+  opacity: 0.5;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.btn,
+.panel button,
+.conv button {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid #f3efe2;
+  background: transparent;
+  color: #f3efe2;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.primary,
+.panel button.primary,
+.conv button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.menu footer {
+  margin-top: 32px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+pre {
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+}
+
+/* ---------- game ---------- */
+.game-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+.hud-top {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.hud-box .lbl {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  opacity: 0.85;
+}
+.hud .big {
+  font-size: 1.9rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  font-style: italic;
+}
+.hud .sub {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.95;
+}
+.hud-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.minimap {
+  width: 110px;
+  height: 110px;
+  background: rgba(20, 30, 22, 0.35);
+  border-radius: 12px;
+}
+.icon {
+  pointer-events: auto;
+  border: 0;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.speedo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.speedo span {
+  font-size: 1.6rem;
+  font-weight: 900;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+}
+.center-msg {
+  position: absolute;
+  top: 32%;
+  width: 100%;
+  text-align: center;
+  font-size: 5rem;
+  font-weight: 900;
+  font-style: italic;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.center-msg.show {
+  opacity: 1;
+  transform: scale(1);
+}
+.center-msg.go {
+  color: #9ff27a;
+}
+.center-msg.warn {
+  color: #ffcf3d;
+  font-size: 2.6rem;
+}
+.toast {
+  position: absolute;
+  top: 22%;
+  width: 100%;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.toast.show {
+  opacity: 1;
+}
+.attrib {
+  position: absolute;
+  right: 8px;
+  bottom: calc(env(safe-area-inset-bottom) + 2px);
+  font-size: 10px;
+  opacity: 0.85;
+  pointer-events: auto;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 15, 12, 0.55);
+  pointer-events: auto;
+  text-shadow: none;
+}
+.overlay.hidden {
+  display: none;
+}
+.panel {
+  background: #22302a;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 260px;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.panel h2 {
+  margin: 0;
+}
+.panel .hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin: 4px 0 0;
+}
+.laps {
+  text-align: left;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- touch controls ---------- */
+.touch {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: none;
+  justify-content: space-between;
+  padding: 0 max(12px, env(safe-area-inset-left)) calc(env(safe-area-inset-bottom) + 34px);
+  pointer-events: none;
+}
+.touch.visible {
+  display: flex;
+}
+.touch .pad {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  pointer-events: auto;
+  touch-action: none;
+}
+.touch button {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.touch button.small {
+  width: 64px;
+  height: 64px;
+  font-size: 0.7rem;
+}
+.touch .right button[data-k='drift'] {
+  font-size: 0.85rem;
+  width: 86px;
+  height: 86px;
+}
+.touch button.on {
+  background: rgba(232, 67, 46, 0.65);
+  border-color: #fff;
+}
+
+/* ---------- converter ---------- */
+.conv label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+.conv input[type='text'],
+.conv textarea,
+.conv select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 0;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.conv textarea {
+  min-height: 120px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.85rem;
+}
+.conv .row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 10px 0;
+}
+.conv .row label {
+  margin: 0;
+  font-weight: 600;
+}
+.conv .note {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.conv .log {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 10px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  max-height: 220px;
+  overflow: auto;
+}
+.conv canvas {
+  width: 100%;
+  background: #2b3b30;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.conv .warn {
+  color: #ffcf3d;
+}
+
+.debug {
+  position: absolute;
+  left: 8px;
+  bottom: calc(env(safe-area-inset-bottom) + 130px);
+  font: 11px ui-monospace, monospace;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
