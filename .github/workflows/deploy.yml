@@ -15,7 +15,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Godot 4 build of the same game (engine comparison), served at /godot/.
+  godot:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point Godot at the image's export templates
+        run: |
+          if [ "$HOME" != /root ]; then
+            mkdir -p "$HOME/.local/share/godot"
+            ln -sfn /root/.local/share/godot/export_templates "$HOME/.local/share/godot/export_templates"
+          fi
+      - run: ./godot/export_web.sh
+      - name: Autopilot drives every track
+        working-directory: godot
+        run: godot --headless -s res://tests/autopilot.gd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: godot-web
+          path: build/godot
+
   build:
+    needs: godot
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +49,10 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: godot-web
+          path: dist/godot
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
