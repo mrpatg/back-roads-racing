@@ -62,6 +62,9 @@ scripts/        convert-track.ts (Node converter using a saved Overpass JSON), m
 scripts/fixtures/  saved Overpass answers
 tracks/         bundled tracks
 docs/           track-format.md
+babylon/        Babylon.js build of the same game (engine comparison), served at /babylon/. Shares
+                src/track (schema, path, decor), src/game (kart, input, race) and style.css; only
+                rendering (builder, models, textures, game loop) is Babylon-specific.
 test/           vitest: schema, converter, headless autopilot drive of every track
 ```
 
@@ -69,7 +72,8 @@ test/           vitest: schema, converter, headless autopilot drive of every tra
 
 ```
 npm run dev        # vite dev server (--host so a phone on the LAN can open it)
-npm run build      # typecheck + production build
+npm run build      # typecheck + production build (Three.js build in dist/, Babylon build in dist/babylon/)
+npm run dev:babylon  # dev server for the Babylon.js build
 npm run lint
 npm test           # includes an autopilot that must finish every bundled track
 npx tsx scripts/convert-track.ts --osm <overpass.json> --name "..." --mode sprint --waypoints "lat,lon; lat,lon" --out tracks/<id>.json
