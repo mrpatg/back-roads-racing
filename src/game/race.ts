@@ -1,6 +1,9 @@
 import type { BuiltTrack } from '../track/builder.ts';
 import { trackFingerprint, type Track } from '../track/schema.ts';
 
+/** The parts of a built track that race timing needs (engine-agnostic, so other renderers can share it). */
+export type RaceCourse = Pick<BuiltTrack, 'path' | 'startSample' | 'finishSample' | 'checkpointSamples'>;
+
 export type Phase = 'countdown' | 'racing' | 'finished';
 
 export interface RaceEvent {
@@ -38,7 +41,7 @@ export class Race {
 
   constructor(
     readonly track: Track,
-    readonly built: BuiltTrack,
+    readonly built: RaceCourse,
     spawnIdx: number,
   ) {
     const M = (this.M = built.path.samples.length);

@@ -5,18 +5,23 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --config babylon/vite.config.ts",
     "preview": "vite preview --host",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "convert": "tsx scripts/convert-track.ts"
+    "convert": "tsx scripts/convert-track.ts",
+    "dev:babylon": "vite --config babylon/vite.config.ts",
+    "build:babylon": "vite build --config babylon/vite.config.ts"
   },
   "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "earcut": "^3.2.5",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/earcut": "^3.0.0",
     "@types/node": "^22.20.8",
     "@types/pngjs": "^6.0.5",
     "@types/three": "^0.187.0",

@@ -1,0 +1,13 @@
+/* Babylon build extras on top of the shared src/style.css */
+.engine-note {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.engine-tag {
+  position: absolute;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
